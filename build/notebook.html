@@ -61,6 +61,7 @@
     <ol>
     <li><a href="#bfs.md">bfs.md</a></li>
     <li><a href="#dijkstra.md">dijkstra.md</a></li>
+    <li><a href="#scc.md">scc.md</a></li>
     </ol>
     <li><a class="section" href="#graph/tree">graph/tree</a></li>
     <ol>
@@ -855,6 +856,65 @@ vector&lt;ll&gt; dijkstra(long long start, vector&lt;vector&lt;pll&gt;&gt; &amp;
 </tr>
 </tbody></table>
 <p>(ただし$|E|$は辺の数, $|V|$は頂点の数.)</p>
+</div>
+
+    <div class="filename">
+        <h2 id="scc.md">scc.md</h2>
+    </div>
+    <div class="content content-md"><p>// myhash: a20adf</p>
+<pre><code class="language-cpp">struct SCC {
+    using Graph = vector&lt;vector&lt;int&gt;&gt;;
+    int n;
+    Graph g, rg;
+    explicit SCC(int n) : n(n), g(n), rg(n) {}
+    void add_edge(int from, int to) { g[from].push_back(to); rg[to].push_back(from); }
+    void dfs(int v, const Graph&amp; G, vector&lt;bool&gt;&amp; seen, vector&lt;int&gt;&amp; out) const {
+        seen[v] = true;
+        for (int u : G[v]) if (!seen[u]) dfs(u, G, seen, out);
+        out.push_back(v);
+    }
+    Graph scc() const {
+        vector&lt;int&gt; ord;
+        vector&lt;bool&gt; seen(n);
+        for (int i = 0; i &lt; n; i++) if (!seen[i]) dfs(i, g, seen, ord);
+        Graph res;
+        seen.assign(n, false);
+        for (int i = n - 1; i &gt;= 0; i--) {
+            if (seen[ord[i]]) continue;
+            res.emplace_back();
+            dfs(ord[i], rg, seen, res.back());
+        }
+        return res;
+    }
+};
+</code></pre>
+<hr>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>コード</th>
+<th>計算量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>頂点数nのグラフの宣言</td>
+<td><code>SCC scc(n);</code></td>
+<td>$O(|V|)$</td>
+</tr>
+<tr>
+<td>u→vの辺を追加</td>
+<td><code>scc.add_edge(u, v)</code></td>
+<td>ならし$O(1)$</td>
+</tr>
+<tr>
+<td>強連結成分分解</td>
+<td><code>vector&lt;vector&lt;int&gt;&gt; res = scc.scc();</code></td>
+<td>$O(|V| + |E|)$</td>
+</tr>
+</tbody></table>
+<p>(ただし$|E|$は辺の数, $|V|$は頂点の数.)
+(<code>res[i]</code>は$i$番目の強連結成分に含まれる頂点のリストで, 成分はトポロジカル順序で並ぶ.)</p>
 </div>
 
     <h2 class="section" id="graph/tree">graph/tree</h2>
