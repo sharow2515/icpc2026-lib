@@ -6,6 +6,7 @@ using VVLL = vector<VLL>;
 const ll INF = 4e18;
 #define rep(i, n) for(ll i = 0; i < ll(n); ++i)
 #define all(a) begin(a), end(a)
+#define sz(x) ((int)(x).size())
 bool chmin(auto& a, auto b) { return a > b ? a = b, 1 : 0; }
 bool chmax(auto& a, auto b) { return a < b ? a = b, 1 : 0; }
 void print(const auto& x, const auto&... xs) {
@@ -22,4 +23,4 @@ void printvv(const auto& vv) {
    for(const auto& v : vv) printv(v);
 }
 
-int main() { cout << fixed << setprecision(15) << endl; }
+int main() {}
