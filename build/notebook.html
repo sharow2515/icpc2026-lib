@@ -46,6 +46,7 @@
     <li><a href="#BinaryGCD.hpp">BinaryGCD.hpp</a></li>
     <li><a href="#ExtGCD.hpp">ExtGCD.hpp</a></li>
     <li><a href="#enumerate_primes.hpp">enumerate_primes.hpp</a></li>
+    <li><a href="#factorize.hpp">factorize.hpp</a></li>
     </ol>
     <li><a class="section" href="#modint">modint</a></li>
     <ol>
@@ -613,6 +614,26 @@ ll <span class="token function">extgcd</span><span class="token punctuation">(</
    <span class="token punctuation">}</span>
    <span class="token keyword">return</span> ps<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
+</div>
+
+    <div class="filename">
+        <h2 id="factorize.hpp">factorize.hpp</h2>
+        md5: fca989
+
+    </div>
+    <div class="content content-hpp">
+    <pre><code>vector<span class="token operator">&lt;</span>pair<span class="token operator">&lt;</span><span class="token keyword">long</span> <span class="token keyword">long</span><span class="token punctuation">,</span> <span class="token keyword">int</span><span class="token operator">>></span> <span class="token function">factorize</span><span class="token punctuation">(</span><span class="token keyword">long</span> <span class="token keyword">long</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   vector<span class="token operator">&lt;</span>pair<span class="token operator">&lt;</span><span class="token keyword">long</span> <span class="token keyword">long</span><span class="token punctuation">,</span> <span class="token keyword">int</span><span class="token operator">>></span> res<span class="token punctuation">;</span>
+   <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">long</span> <span class="token keyword">long</span> p <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span> p <span class="token operator">*</span> p <span class="token operator">&lt;=</span> n<span class="token punctuation">;</span> p<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span>n <span class="token operator">%</span> p<span class="token punctuation">)</span> <span class="token keyword">continue</span><span class="token punctuation">;</span>
+      <span class="token keyword">int</span> c <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+      <span class="token keyword">while</span><span class="token punctuation">(</span>n <span class="token operator">%</span> p <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> n <span class="token operator">/=</span> p<span class="token punctuation">,</span> c<span class="token operator">++</span><span class="token punctuation">;</span>
+      res<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token punctuation">{</span>p<span class="token punctuation">,</span> c<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+   <span class="token punctuation">}</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span>n <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">)</span> res<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token punctuation">{</span>n<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+   <span class="token keyword">return</span> res<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
 </div>
 
     <h2 class="section" id="modint">modint</h2>
