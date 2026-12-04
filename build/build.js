@@ -1,5 +1,5 @@
 const title = "ICPC Notebook";  // タイトル (先頭に表示)
-const teamname = "KitCoder/Kyushu Institute of Technology";   // チーム名 + 大学名 (各ページ左上に表示)
+const teamname = "Uni on mind/Kyushu Institute of Technology";   // チーム名 + 大学名 (各ページ左上に表示)
 const fontsize = "6.0pt";       // フォントサイズ
 const orientation = "landscape";     // portrait (縦長) / landscape (横長)
 const num_columns = 3;          // 何段組みか
