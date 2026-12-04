@@ -5,8 +5,11 @@ struct SCC {
     int n;
     Graph g, rg;
     explicit SCC(int n) : n(n), g(n), rg(n) {}
-    void add_edge(int from, int to) { g[from].push_back(to); rg[to].push_back(from); }
-    void dfs(int v, const Graph& G, vector<bool>& seen, vector<int>& out) const {
+    void add_edge(int from, int to) {
+        g[from].push_back(to); rg[to].push_back(from);
+    }
+    void dfs(int v, const Graph& G, vector<bool>& seen,
+             vector<int>& out) const {
         seen[v] = true;
         for (int u : G[v]) if (!seen[u]) dfs(u, G, seen, out);
         out.push_back(v);
