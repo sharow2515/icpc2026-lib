@@ -91,6 +91,7 @@
     <li><a class="section" href="#misc">misc</a></li>
     <ol>
     <li><a href="#compress.hpp">compress.hpp</a></li>
+    <li><a href="#stress.md">stress.md</a></li>
     </ol>
     <li><a class="section" href="#memo">memo</a></li>
     <ol>
@@ -1270,6 +1271,75 @@ void argument_sort(vector&lt;point&gt;&amp; points) {
    T <span class="token keyword">operator</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token keyword">int</span> i<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> xs<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
    <span class="token keyword">int</span> <span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">const</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> xs<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</div>
+
+    <div class="filename">
+        <h2 id="stress.md">stress.md</h2>
+    </div>
+    <div class="content content-md"><p>// myhash: b6d52f</p>
+<pre><code class="language-bash">stress() {
+    g -O2 main.cpp || return
+    g -O2 naive.cpp -o naive || return
+
+    while true; do
+        python3 generate.py &gt; in || return
+        ./naive &lt; in &gt; ans &amp;&amp;
+        ./a.out &lt; in &gt; out &amp;&amp;
+        diff -u ans out || {
+            cat in
+            return 1
+        }
+    done
+}
+</code></pre>
+<hr>
+<p>generate.py</p>
+<pre><code class="language-python">import random
+def main():
+    n = rnd(1, 10)
+    a = vec(n, 1, 100)
+    print(n)
+    print(*a)
+def rnd(l, r):
+    return random.randint(l, r)
+def vec(n, l, r):
+    return [rnd(l, r) for _ in range(n)]
+def perm(n, start=1):
+    p = list(range(start, start + n))
+    random.shuffle(p)
+    return p
+abc = &quot;abcdefghijklmnopqrstuvwxyz&quot;
+ABC = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;
+def string(n, chars):
+    return &quot;&quot;.join(random.choice(chars) for _ in range(n))
+def tree(n):
+    return [(rnd(1, v - 1), v) for v in range(2, n + 1)]
+def graph(n, m):
+    assert 0 &lt;= m &lt;= n * (n - 1) // 2
+    edges = set()
+    while len(edges) &lt; m:
+        u = rnd(1, n)
+        v = rnd(1, n)
+        if u == v:
+            continue
+        if u &gt; v:
+            u, v = v, u
+        edges.add((u, v))
+    return list(edges)
+def digraph(n, m):
+    assert 0 &lt;= m &lt;= n * (n - 1)
+    edges = set()
+    while len(edges) &lt; m:
+        u = rnd(1, n)
+        v = rnd(1, n)
+        if u != v:
+            edges.add((u, v))
+    return list(edges)
+def wgraph(n, m, l, r):
+    return [(u, v, rnd(l, r)) for u, v in graph(n, m)]
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
 </div>
 
     <h2 class="section" id="memo">memo</h2>
