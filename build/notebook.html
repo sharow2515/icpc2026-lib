@@ -38,6 +38,7 @@
     <ol>
     <li><a href="#BIT.hpp">BIT.hpp</a></li>
     <li><a href="#LazySegmentTree.md">LazySegmentTree.md</a></li>
+    <li><a href="#SegmentTree.md">SegmentTree.md</a></li>
     <li><a href="#UnionFind.md">UnionFind.md</a></li>
     </ol>
     <li><a class="section" href="#math">math</a></li>
@@ -383,6 +384,101 @@ X ex = N_INF;
 M em = 0;
 LazySegTree&lt;X, M&gt; seg(n, fx, fa, fm, ex, em);
 </code></pre>
+</div>
+
+    <div class="filename">
+        <h2 id="SegmentTree.md">SegmentTree.md</h2>
+    </div>
+    <div class="content content-md"><p>// myhash: 9f6733</p>
+<pre><code class="language-cpp">template &lt;class S, auto op, auto e&gt; struct segtree {
+    int n, sz = 1;
+    vector&lt;S&gt; d;
+    segtree(const vector&lt;S&gt;&amp; v) : n(v.size()) {
+        while (sz &lt; n) sz &lt;&lt;= 1;
+        d.assign(2 * sz, e());
+        copy(v.begin(), v.end(), d.begin() + sz);
+        for (int i = sz - 1; i &gt; 0; i--) d[i] = op(d[2 * i], d[2 * i + 1]);
+    }
+    void set(int p, S x) {
+        for (d[p += sz] = x; p &gt;&gt;= 1;) d[p] = op(d[2 * p], d[2 * p + 1]);
+    }
+    S prod(int l, int r) {
+        S a = e(), b = e();
+        for (l += sz, r += sz; l &lt; r; l &gt;&gt;= 1, r &gt;&gt;= 1) {
+            if (l &amp; 1) a = op(a, d[l++]);
+            if (r &amp; 1) b = op(d[--r], b);
+        }
+        return op(a, b);
+    }
+    template &lt;class F&gt; int max_right(int l, F f) {
+        S s = e();
+        auto g = [&amp;](auto g, int k, int a, int b) -&gt; int {
+            if (b &lt;= l) return b;
+            if (l &lt;= a) {
+                if (f(op(s, d[k]))) return s = op(s, d[k]), b;
+                if (k &gt;= sz) return a;
+            }
+            int m = (a + b) / 2, x = g(g, 2 * k, a, m);
+            return x &lt; m ? x : g(g, 2 * k + 1, m, b);
+        };
+        return min(g(g, 1, 0, sz), n);
+    }
+    template &lt;class F&gt; int min_left(int r, F f) {
+        S s = e();
+        auto g = [&amp;](auto g, int k, int a, int b) -&gt; int {
+            if (r &lt;= a) return a;
+            if (b &lt;= r) {
+                if (f(op(d[k], s))) return s = op(d[k], s), a;
+                if (k &gt;= sz) return b;
+            }
+            int m = (a + b) / 2, x = g(g, 2 * k + 1, m, b);
+            return x &gt; m ? x : g(g, 2 * k, a, m);
+        };
+        return g(g, 1, 0, sz);
+    }
+};
+</code></pre>
+<hr>
+<p>宣言例</p>
+<pre><code class="language-cpp">long long op(long long a, long long b) { return min(a, b); }
+long long e() { return LLONG_MAX; }
+segtree&lt;long long, op, e&gt; seg(vector&lt;long long&gt;(N, e()));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>コード</th>
+<th>計算量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>宣言</td>
+<td><code>segtree&lt;S, op, e&gt; seg(v)</code></td>
+<td>$O(N)$</td>
+</tr>
+<tr>
+<td>a[p]をxに変更</td>
+<td><code>seg.set(p, x)</code></td>
+<td>$O(\log N)$</td>
+</tr>
+<tr>
+<td>op(a[l], ..., a[r-1])の計算</td>
+<td><code>seg.prod(l, r)</code></td>
+<td>$O(\log N)$</td>
+</tr>
+<tr>
+<td>f(prod(l, r))=trueとなる最大のr</td>
+<td><code>seg.max_right(l, f)</code></td>
+<td>$O(\log N)$</td>
+</tr>
+<tr>
+<td>f(prod(l, r))=trueとなる最小のl</td>
+<td><code>seg.min_left(r, f)</code></td>
+<td>$O(\log N)$</td>
+</tr>
+</tbody></table>
+<p><code>f</code> は <code>f(e())=true</code> かつ単調であること</p>
 </div>
 
     <div class="filename">
