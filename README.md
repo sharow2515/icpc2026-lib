@@ -4,8 +4,8 @@
 
 ### 最低限やること
 ```bash
-git clone git@github.com:Taku2515/icpc2025-lib.git
-cd icpc2025-lib
+git clone git@github.com:sharow2515/icpc2026-lib.git
+cd icpc2026-lib
 ```
 
 ### ローカルでpdfを作成する場合
