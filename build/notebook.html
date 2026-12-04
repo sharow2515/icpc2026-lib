@@ -64,6 +64,7 @@
     <ol>
     <li><a href="#bfs.md">bfs.md</a></li>
     <li><a href="#dijkstra.md">dijkstra.md</a></li>
+    <li><a href="#lca.md">lca.md</a></li>
     <li><a href="#scc.md">scc.md</a></li>
     </ol>
     <li><a class="section" href="#graph/tree">graph/tree</a></li>
@@ -1002,6 +1003,77 @@ vector&lt;ll&gt; dijkstra(long long start, vector&lt;vector&lt;pll&gt;&gt; &amp;
 </tr>
 </tbody></table>
 <p>(ただし$|E|$は辺の数, $|V|$は頂点の数.)</p>
+</div>
+
+    <div class="filename">
+        <h2 id="lca.md">lca.md</h2>
+    </div>
+    <div class="content content-md"><p>// myhash: a74b69</p>
+<pre><code class="language-cpp">struct LCA {
+    int LOG = 1;
+    vector&lt;int&gt; dep;
+    vector&lt;vector&lt;int&gt;&gt; par;
+    LCA(const vector&lt;vector&lt;int&gt;&gt;&amp; g, int root = 0) : dep(g.size(), -1) {
+        int n = g.size();
+        while ((1 &lt;&lt; LOG) &lt; n) LOG++;
+        par.assign(LOG, vector&lt;int&gt;(n, root));
+        vector&lt;int&gt; q = {root};
+        dep[root] = 0;
+        for (int i = 0; i &lt; (int)q.size(); i++) {
+            int v = q[i];
+            for (int u : g[v]) if (dep[u] &lt; 0) {
+                dep[u] = dep[v] + 1, par[0][u] = v;
+                q.push_back(u);
+            }
+        }
+        for (int k = 0; k + 1 &lt; LOG; k++)
+            for (int v = 0; v &lt; n; v++) par[k + 1][v] = par[k][par[k][v]];
+    }
+    int lca(int a, int b) {
+        if (dep[a] &lt; dep[b]) swap(a, b);
+        for (int k = LOG - 1; k &gt;= 0; k--)
+            if ((dep[a] - dep[b]) &gt;&gt; k &amp; 1) a = par[k][a];
+        if (a == b) return a;
+        for (int k = LOG - 1; k &gt;= 0; k--)
+            if (par[k][a] != par[k][b]) a = par[k][a], b = par[k][b];
+        return par[0][a];
+    }
+    int dist(int a, int b) { return dep[a] + dep[b] - 2 * dep[lca(a, b)]; }
+};
+</code></pre>
+<hr>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>コード</th>
+<th>計算量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>隣接リストgの根rootの木の宣言</td>
+<td><code>LCA lca(g, root);</code></td>
+<td>$O(|V| \log |V|)$</td>
+</tr>
+<tr>
+<td>uとvのLCA</td>
+<td><code>lca.lca(u, v)</code></td>
+<td>$O(\log |V|)$</td>
+</tr>
+<tr>
+<td>uとvの距離</td>
+<td><code>lca.dist(u, v)</code></td>
+<td>$O(\log |V|)$</td>
+</tr>
+<tr>
+<td>uの深さ</td>
+<td><code>lca.dep[u]</code></td>
+<td>$O(1)$</td>
+</tr>
+</tbody></table>
+<p>(ただし$|V|$は頂点の数.)
+(<code>g</code>は<code>vector&lt;vector&lt;int&gt;&gt;</code>の無向グラフの隣接リストで, <code>root</code>を省略すると0が根になる.)
+(距離は辺の本数で, 根の深さは0.)</p>
 </div>
 
     <div class="filename">
