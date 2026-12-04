@@ -14,6 +14,12 @@ pre {
     margin: 0;
 }
 
+/* prism テーマの code[class*=language-] による font-family / white-space の上書きを打ち消す */
+code[class*=language-] {
+    font-family: 'JetBrains Mono', 'M PLUS 1p';
+    white-space: pre-wrap;
+}
+
 div.content {
     padding: 0.3em 0;
     border-top: 1px solid;
