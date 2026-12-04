@@ -1,3 +1,3 @@
 ```
-for c in {A..L}; do cp ~/template.cpp ~/src/$c/a.cpp; done
+for c in {A..M}; do cp -n ~/template.cpp ~/src/$c/a.cpp; done
 ```
