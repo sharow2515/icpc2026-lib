@@ -83,6 +83,10 @@
     <li><a class="section" href="#geometry">geometry</a></li>
     <ol>
     </ol>
+    <li><a class="section" href="#sort">sort</a></li>
+    <ol>
+    <li><a href="#argument_sort.md">argument_sort.md</a></li>
+    </ol>
     <li><a class="section" href="#memo">memo</a></li>
     <ol>
     <li><a href="#Primes.md">Primes.md</a></li>
@@ -1116,6 +1120,32 @@ vector&lt;ll&gt; dijkstra(long long start, vector&lt;vector&lt;pll&gt;&gt; &amp;
     <h2 class="section" id="algorithm">algorithm</h2>
 
     <h2 class="section" id="geometry">geometry</h2>
+
+    <h2 class="section" id="sort">sort</h2>
+
+    <div class="filename">
+        <h2 id="argument_sort.md">argument_sort.md</h2>
+    </div>
+    <div class="content content-md"><p>// myhash: 6492d5</p>
+<pre><code class="language-cpp">struct point { int x, y; };
+
+long long cross(const point&amp; a, const point&amp; b) {
+    return (long long)a.x * b.y - (long long)a.y * b.x;
+}
+
+void argument_sort(vector&lt;point&gt;&amp; points) {
+    sort(points.begin(), points.end(), [](const point&amp; a, const point&amp; b) {
+        int ah = (a.y &lt; 0 || (a.y == 0 &amp;&amp; a.x &lt; 0));
+        int bh = (b.y &lt; 0 || (b.y == 0 &amp;&amp; b.x &lt; 0));
+        if (ah != bh) return ah &lt; bh;
+        return cross(a, b) &gt; 0;
+    });
+}
+</code></pre>
+<hr>
+<p><code>argument_sort(points)</code>で, <code>points</code>を偏角の昇順に並べ替える. 計算量は$O(N \log N)$で, $N$は点の数.</p>
+<p>偏角は$x$軸の正の向きを$0$として反時計回りに測り, $[0, 2\pi)$の範囲で比較する. 偏角が等しい点同士の順序は不定. 原点$(0, 0)$を含めてはいけない. 座標の絶対値は$10^9$以下とする.</p>
+</div>
 
     <h2 class="section" id="memo">memo</h2>
 
