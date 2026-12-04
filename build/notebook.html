@@ -101,7 +101,7 @@
     <ol>
     <li><a href="#Primes.md">Primes.md</a></li>
     <li><a href="#decimal.md">decimal.md</a></li>
-    <li><a href="#g.md">g.md</a></li>
+    <li><a href="#gt.md">gt.md</a></li>
     <li><a href="#sort.md">sort.md</a></li>
     </ol>
         </ol>
@@ -1662,13 +1662,21 @@ if __name__ == &quot;__main__&quot;:
 </div>
 
     <div class="filename">
-        <h2 id="g.md">g.md</h2>
+        <h2 id="gt.md">gt.md</h2>
     </div>
-    <div class="content content-md"><p>// myhash: 98b1b7</p>
+    <div class="content content-md"><p>// myhash: ec9fbe</p>
 <pre><code>g() {
     g++ -std=gnu++20 -g -Wall -Wextra \
         -fsanitize=address,undefined \
         -fno-sanitize-recover=all &quot;$@&quot;
+}
+
+t() {
+    for f in *.in; do
+        b=${f%.in}
+        ./a.out &lt; &quot;$f&quot; &gt; out || { echo &quot;$b:RE&quot;; continue; }
+        cmp -s out &quot;$b.ans&quot; &amp;&amp; echo &quot;$b:AC&quot; || echo &quot;$b:WA&quot;
+    done
 }
 </code></pre>
 </div>
