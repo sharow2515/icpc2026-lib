@@ -127,14 +127,14 @@
     <div class="filename">
         <h2 id="2unzip.md">2unzip.md</h2>
     </div>
-    <div class="content content-md"><pre><code>for c in {A..L}; do mkdir -p ~/src/$c; unzip ~/Downloads/samples-$c.zip -d ~/src/$c; done
+    <div class="content content-md"><pre><code>for c in {A..M}; do mkdir -p ~/src/$c; unzip ~/Downloads/samples-$c.zip -d ~/src/$c; done
 </code></pre>
 </div>
 
     <div class="filename">
         <h2 id="3copy_template.md">3copy_template.md</h2>
     </div>
-    <div class="content content-md"><pre><code>for c in {A..L}; do cp ~/template.cpp ~/src/$c/a.cpp; done
+    <div class="content content-md"><pre><code>for c in {A..M}; do cp -n ~/template.cpp ~/src/$c/a.cpp; done
 </code></pre>
 </div>
 
@@ -167,7 +167,7 @@ g++ <span class="token parameter variable">-dD</span> <span class="token paramet
 
     <div class="filename">
         <h2 id="template.hpp">template.hpp</h2>
-        md5: 465b43
+        md5: d7265c
 
     </div>
     <div class="content content-hpp">
@@ -176,11 +176,24 @@ g++ <span class="token parameter variable">-dD</span> <span class="token paramet
 <span class="token keyword">using</span> ll <span class="token operator">=</span> <span class="token keyword">long</span> <span class="token keyword">long</span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> VLL <span class="token operator">=</span> vector<span class="token operator">&lt;</span>ll<span class="token operator">></span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> VVLL <span class="token operator">=</span> vector<span class="token operator">&lt;</span>VLL<span class="token operator">></span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> ll INF <span class="token operator">=</span> LLONG_MAX <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> ll INF <span class="token operator">=</span> <span class="token number">4e18</span><span class="token punctuation">;</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">rep</span><span class="token expression"><span class="token punctuation">(</span>i<span class="token punctuation">,</span> n<span class="token punctuation">)</span> <span class="token keyword">for</span><span class="token punctuation">(</span>ll i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token function">ll</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span></span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">all</span><span class="token expression"><span class="token punctuation">(</span>a<span class="token punctuation">)</span> <span class="token function">begin</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">end</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span></span></span>
 <span class="token keyword">bool</span> <span class="token function">chmin</span><span class="token punctuation">(</span><span class="token keyword">auto</span><span class="token operator">&amp;</span> a<span class="token punctuation">,</span> <span class="token keyword">auto</span> b<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> a <span class="token operator">></span> b <span class="token operator">?</span> a <span class="token operator">=</span> b<span class="token punctuation">,</span> <span class="token number">1</span> <span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
 <span class="token keyword">bool</span> <span class="token function">chmax</span><span class="token punctuation">(</span><span class="token keyword">auto</span><span class="token operator">&amp;</span> a<span class="token punctuation">,</span> <span class="token keyword">auto</span> b<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> a <span class="token operator">&lt;</span> b <span class="token operator">?</span> a <span class="token operator">=</span> b<span class="token punctuation">,</span> <span class="token number">1</span> <span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword">void</span> <span class="token function">print</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">auto</span><span class="token operator">&amp;</span> x<span class="token punctuation">,</span> <span class="token keyword">const</span> <span class="token keyword">auto</span><span class="token operator">&amp;</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> xs<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   cout <span class="token operator">&lt;&lt;</span> x<span class="token punctuation">;</span>
+   <span class="token punctuation">(</span><span class="token punctuation">(</span>cout <span class="token operator">&lt;&lt;</span> <span class="token char">' '</span> <span class="token operator">&lt;&lt;</span> xs<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+   cout <span class="token operator">&lt;&lt;</span> <span class="token char">'\n'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">void</span> <span class="token function">printv</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">auto</span><span class="token operator">&amp;</span> v<span class="token punctuation">,</span> <span class="token keyword">bool</span> ln <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   <span class="token keyword">int</span> n <span class="token operator">=</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+   <span class="token function">rep</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> n<span class="token punctuation">)</span> cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" \n"</span><span class="token punctuation">[</span>ln <span class="token operator">||</span> i <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">==</span> n<span class="token punctuation">]</span><span class="token punctuation">;</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token operator">!</span>n<span class="token punctuation">)</span> cout <span class="token operator">&lt;&lt;</span> <span class="token char">'\n'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">void</span> <span class="token function">printvv</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">auto</span><span class="token operator">&amp;</span> vv<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">auto</span><span class="token operator">&amp;</span> v <span class="token operator">:</span> vv<span class="token punctuation">)</span> <span class="token function">printv</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
  
 <span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> cout <span class="token operator">&lt;&lt;</span> fixed <span class="token operator">&lt;&lt;</span> <span class="token function">setprecision</span><span class="token punctuation">(</span><span class="token number">15</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span> <span class="token punctuation">}</span>
 </code></pre>
@@ -1447,28 +1460,74 @@ void argument_sort(vector&lt;point&gt;&amp; points) {
 <hr>
 <p>generate.py</p>
 <pre><code class="language-python">import random
+from random import randint as rnd, choice as ch, sample as sa
+from random import shuffle as sh, random as rd
+
 def main():
     n = rnd(1, 10)
     a = vec(n, 1, 100)
     print(n)
     print(*a)
-def rnd(l, r):
-    return random.randint(l, r)
+# ---------- 数・列 ----------
+def rnd_ext(l, r, p=0.3):
+    # 確率 p で端の値（l か r）。境界・オーバーフロー確認用
+    return ch((l, r)) if rd() &lt; p else rnd(l, r)
 def vec(n, l, r):
     return [rnd(l, r) for _ in range(n)]
+def distinct(n, l, r):
+    # [l, r] から相異なる n 個
+    assert 0 &lt;= n &lt;= r - l + 1
+    return sa(range(l, r + 1), n)
 def perm(n, start=1):
     p = list(range(start, start + n))
-    random.shuffle(p)
+    sh(p)
     return p
 abc = &quot;abcdefghijklmnopqrstuvwxyz&quot;
 ABC = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;
 def string(n, chars):
-    return &quot;&quot;.join(random.choice(chars) for _ in range(n))
-def tree(n):
-    return [(rnd(1, v - 1), v) for v in range(2, n + 1)]
-def graph(n, m):
+    return &quot;&quot;.join(ch(chars) for _ in range(n))
+# ---------- グリッド ----------
+def grid(h, w, chars):
+    # 文字列のリスト（1要素 = 1行）
+    return [string(w, chars) for _ in range(h)]
+def place(g, *cs):
+    # グリッド g の相異なるマスに cs を1個ずつ置く（例: place(g, &quot;S&quot;, &quot;G&quot;)）
+    h, w = len(g), len(g[0])
+    assert len(cs) &lt;= h * w
+    g = [list(row) for row in g]
+    for k, c in zip(sa(range(h * w), len(cs)), cs):
+        g[k // w][k % w] = c
+    return [&quot;&quot;.join(row) for row in g]
+# ---------- 木 ----------
+def parents(n):
+    # 親配列 p_2..p_n（p_v &lt; v、根は 1）
+    return [rnd(1, v - 1) for v in range(2, n + 1)]
+def tree(n, shape=&quot;random&quot;, shuffle=True):
+    # n 頂点の木の辺リスト。shape: &quot;random&quot; / &quot;path&quot;（一直線）/ &quot;star&quot;（星型）
+    # shuffle=False で元の版と同じ形（根 1・親の番号 &lt; 子の番号・常に (親, 子)）
+    if shape == &quot;path&quot;:
+        edges = [(v - 1, v) for v in range(2, n + 1)]
+    elif shape == &quot;star&quot;:
+        edges = [(1, v) for v in range(2, n + 1)]
+    else:
+        edges = [(rnd(1, v - 1), v) for v in range(2, n + 1)]
+    return relabel(n, edges) if shuffle else edges
+def relabel(n, edges, flip=True):
+    # 頂点番号を付け替え、辺の順番を混ぜる。flip=True なら (u, v) の向きも混ぜる
+    q = perm(n)
+    edges = [(q[u - 1], q[v - 1]) for u, v in edges]
+    if flip:
+        edges = [(v, u) if rd() &lt; 0.5 else (u, v) for u, v in edges]
+    sh(edges)
+    return edges
+# ---------- グラフ（単純：自己ループ・多重辺なし）----------
+def graph(n, m, connected=False):
+    # 無向。connected=True で連結（m &gt;= n-1 が必要）
     assert 0 &lt;= m &lt;= n * (n - 1) // 2
     edges = set()
+    if connected:
+        assert m &gt;= n - 1
+        edges |= set(tree(n, shuffle=False))
     while len(edges) &lt; m:
         u = rnd(1, n)
         v = rnd(1, n)
@@ -1477,18 +1536,22 @@ def graph(n, m):
         if u &gt; v:
             u, v = v, u
         edges.add((u, v))
-    return list(edges)
-def digraph(n, m):
-    assert 0 &lt;= m &lt;= n * (n - 1)
+    return relabel(n, list(edges))
+def digraph(n, m, acyclic=False):
+    # 有向。acyclic=True で閉路なし（DAG）
+    assert 0 &lt;= m &lt;= (n * (n - 1) // 2 if acyclic else n * (n - 1))
     edges = set()
     while len(edges) &lt; m:
         u = rnd(1, n)
         v = rnd(1, n)
-        if u != v:
-            edges.add((u, v))
-    return list(edges)
-def wgraph(n, m, l, r):
-    return [(u, v, rnd(l, r)) for u, v in graph(n, m)]
+        if u == v:
+            continue
+        if acyclic and u &gt; v:
+            u, v = v, u
+        edges.add((u, v))
+    return relabel(n, list(edges), flip=False)
+def wgraph(n, m, l, r, connected=False):
+    return [(u, v, rnd(l, r)) for u, v in graph(n, m, connected)]
 if __name__ == &quot;__main__&quot;:
     main()
 </code></pre>
